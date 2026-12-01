@@ -33,7 +33,7 @@ Sistem pemantauan kelembapan tanah dan kendali pompa otomatis berbasis ESP32 den
 {"raw":1349, "moisture":32, "pump":"ON"}
 ```
 
-## Development Roadmap / List Rencana Pengembangan 
+## Development Roadmap / Rencana Pengembangan 
 - [x] **v1.0:** Soil moisture sensing, hysteresis relay control, & 3-zone LED indicators
 - [ ] **v2.0:** Local OLED SSD1306 status display & manual override button
 - [ ] **v3.0:** Cloud telemetry via Wi-Fi & MQTT
