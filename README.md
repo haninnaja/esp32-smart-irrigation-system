@@ -14,10 +14,10 @@ Sistem kendali irigasi otomatis berbasis ESP32 dengan penyaringan derau ADC, fus
 ## Circuit Schematics | Skema Rangkaian
 
 ### Version 2.0 (`v2.0/`)
-![Smart Irrigation v2.0 Circuit](https://raw.githubusercontent.com/haninnaja/esp32-smart-irrigation-system/main/v2.0/circuit.png)
+![Smart Irrigation v2.0 Circuit](https://github.com/haninnaja/esp32-smart-irrigation-system/blob/main/v2.0/circuit.png?raw=true)
 
 ### Version 1.0 (`v1.0/`)
-![Smart Irrigation v1.0 Circuit](https://raw.githubusercontent.com/haninnaja/esp32-smart-irrigation-system/main/v1.0/circuit.png)
+![Smart Irrigation v1.0 Circuit](https://github.com/haninnaja/esp32-smart-irrigation-system/blob/main/v1.0/circuit.png?raw=true)
 
 ---
 
