@@ -1,39 +1,54 @@
-# ESP32 Smart Irrigation System
+# ESP32 Smart Irrigation System | Sistem Irigasi Pintar Berbasis ESP32
 
-Automated soil moisture monitoring and pump controller built on ESP32 using ADC noise filtering and hysteresis logic.  
-Sistem pemantauan kelembapan tanah dan kendali pompa otomatis berbasis ESP32 dengan penyaringan derau ADC serta logika histeresis.
+An automated soil moisture and microclimate irrigation controller built on ESP32, featuring ADC noise filtering, DHT22 sensor fusion, adaptive hysteresis pump control, OLED status display, and manual override.  
+Sistem kendali irigasi otomatis berbasis ESP32 dengan penyaringan derau ADC, fusi sensor DHT22, kontrol pompa histeresis adaptif, layar status OLED, dan tombol kendali manual.
 
-🔗 **Live Simulation / Coba Langsung:** [Run on Wokwi](https://wokwi.com/projects/481939139372676097)
+---
 
-## Circuit / Rangkaian
-![ESP32 Smart Irrigation Circuit](circuit.png)
+## Live Simulations (Wokwi) | Simulasi Langsung
+* **Version 2.0 (Sensor Fusion + OLED + Manual Override):** [Open Wokwi Simulation v2.0](https://wokwi.com/projects/482219532736918529)
+* **Version 1.0 (Core Soil Moisture + Hysteresis):** [Open Wokwi Simulation v1.0](https://wokwi.com/projects/481939139372676097)
 
-## Components & Pinout / Komponen & Pin
-| Component / Komponen | ESP32 Pin | Notes / Keterangan |
-| :--- | :--- | :--- |
-| Soil Sensor (Potentiometer) | `GPIO 34` | Analog Input (`ADC1`) + `3V3` |
-| Water Pump (Relay Module) | `GPIO 25` | Active-High Control + `5V` |
-| Red LED (Dry Zone) | `GPIO 26` | Via 220Ω Resistor (`< 35%`) |
-| Yellow LED (Ideal Zone) | `GPIO 27` | Via 220Ω Resistor (`35% - 65%`) |
-| Green LED (Wet Zone) | `GPIO 14` | Via 220Ω Resistor (`> 65%`) |
-| Ground | `GND` | Common ground for all components |
+---
 
-## Key Features / Fitur Utama
-* **ADC Multi-Sampling:** Averages 10 consecutive analog readings to stabilize sensor values.  
-  *Mengambil rata-rata dari 10 pembacaan analog berturut-turut agar nilai sensor lebih stabil.*
-* **Hysteresis Pump Control:** Turns the relay `ON` when moisture drops below `35%` and keeps it active until moisture reaches `65%` to prevent rapid relay switching.  
-  *Menyalakan relay saat kelembapan di bawah `35%` dan menahannya tetap aktif hingga mencapai `65%` untuk mencegah relay menyala-mati terlalu cepat.*
-* **Non-Blocking Timing:** Uses `millis()` instead of `delay()` so the controller remains responsive.  
-  *Menggunakan pewaktu `millis()` tanpa `delay()` agar sistem tetap responsif.*
+## Circuit Schematics | Skema Rangkaian
 
-## Sample Serial Output / Contoh Output Monitor
-```json
-{"raw":2017, "moisture":49, "pump":"OFF"}
-{"raw":1789, "moisture":43, "pump":"OFF"}
-{"raw":1349, "moisture":32, "pump":"ON"}
-```
+### Version 2.0 (`v2.0/`)
+![Smart Irrigation v2.0 Circuit](v2.0/circuit.png)
 
-## Development Roadmap / Rencana Pengembangan 
-- [x] **v1.0:** Soil moisture sensing, hysteresis relay control, & 3-zone LED indicators
-- [ ] **v2.0:** Local OLED SSD1306 status display & manual override button
-- [ ] **v3.0:** Cloud telemetry via Wi-Fi & MQTT
+### Version 1.0 (`v1.0/`)
+![Smart Irrigation v1.0 Circuit](v1.0/circuit.png)
+
+---
+
+## Key Features & Evolution | Fitur Utama & Perkembangan Versi
+
+| Feature / Fitur | `v1.0` (Core) | `v2.0` (Current) |
+| :--- | :---: | :---: |
+| **10-Sample ADC Noise Filtering** | Yes | Yes |
+| **Non-Blocking `millis()` Scheduler** | Yes | Yes |
+| **Hysteresis Relay Pump Control** | Fixed (`35%–65%`) | **Adaptive (`35%` / `42%` Heat Boost)** |
+| **DHT22 Temp & Humidity Fusion** | - | **Yes (`GPIO 15`)** |
+| **Local OLED 128x64 Status Display** | - | **Yes (I2C `GPIO 21/22`)** |
+| **Physical Manual Override Button** | - | **Yes (`GPIO 33`, `INPUT_PULLUP`)** |
+| **Structured JSON Serial Telemetry** | Basic | **Extended (`soil`, `trig`, `temp`, `rh`, `mode`, `pump`)** |
+
+---
+
+## Hardware Pinout (`v2.0`) | Pemetaan Pin Perangkat Keras
+
+| Component / Komponen | ESP32 Pin | Interface / Antarmuka | Function / Fungsi |
+| :--- | :---: | :---: | :--- |
+| Soil Moisture Sensor (Potentiometer) | `GPIO 34` | Analog (`ADC1`) | Measures soil moisture level (`0%–100%`) |
+| DHT22 Sensor | `GPIO 15` | Digital (1-Wire) | Measures air temperature (`°C`) & humidity (`% RH`) |
+| OLED SSD1306 (128x64) | `GPIO 21` (SDA), `GPIO 22` (SCL) | I2C | Displays real-time sensor readings & system mode |
+| Manual Override Pushbutton | `GPIO 33` | Digital (`INPUT_PULLUP`) | Toggles `AUTO` and `MANUAL` pump override |
+| Water Pump Relay Module | `GPIO 25` | Digital Output | Switches water pump power (`Active-High`) |
+| Dry / Ideal / Wet Indicator LEDs | `GPIO 26`, `27`, `14` | Digital Output | Local visual zone indicators |
+
+---
+
+## Development Roadmap | Rencana Pengembangan
+- [x] **v1.0:** Core soil moisture sensing, 10-sample ADC averaging, hysteresis relay control, and JSON serial logging.
+- [x] **v2.0:** Multi-sensor fusion with DHT22 (`Heat Boost` adaptive threshold), I2C OLED status screen, and debounced manual override button.
+- [ ] **v3.0:** Wi-Fi telemetry integration via HTTP/MQTT to a real-time web dashboard and database.
